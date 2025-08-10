@@ -11,7 +11,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR})
 
 find_package(SFML CONFIG REQUIRED system window graphics network audio)
 
-add_executable(Kurs main.cpp)
+add_executable(Kurs main.cpp Managers/GameManager.h Managers/GameManager.cpp Managers/Globals.h Managers/Globals.cpp)
 
 target_link_libraries(Kurs PRIVATE
         sfml-audio
