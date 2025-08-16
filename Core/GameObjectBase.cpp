@@ -25,7 +25,7 @@ void ETG::GameObjectBase::VisualizeOrigin() const
 {
     if (DrawOriginPoint)
     {
-        Globals::DrawSinglePixelAtLoc(DrawProps.Position, sf::Vector2i(1, 1), Rotation);
+        Globals::DrawSinglePixelAtLoc(DrawProps.Position, sf::Vector2i(5, 5), Rotation);
     }
 }
 

@@ -4,6 +4,7 @@
 
 namespace ETG
 {
+    class TempObject;
     class GameManager
     {
     public:
@@ -27,8 +28,9 @@ namespace ETG
 
     private:
         //NOTE: Game objects will be in here
-
         bool HasFocus = true;
+
+        std::shared_ptr<TempObject> TempObject;
 
     public:
         //Hold only scene objects. Used for displaying details panel

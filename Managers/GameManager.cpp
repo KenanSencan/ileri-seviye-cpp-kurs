@@ -1,6 +1,7 @@
 #include <imgui-SFML.h>
 #include <SFML/Window.hpp>
 #include "GameManager.h"
+#include "../GameObjects/TempObject.h"
 
 sf::Event ETG::GameManager::GameEvent{};
 using namespace ETG::Globals;
@@ -27,13 +28,15 @@ void ETG::GameManager::Initialize()
     Globals::Initialize(Window);
 
 
-    //NOTE: Initialize all the game objects in here 
+    //NOTE: Initialize all the game objects in here
+    TempObject = std::make_shared<class TempObject>();
 }
 
 void ETG::GameManager::Update()
 {
     //NOTE: Update all the game objects in here
     Globals::Update();
+    TempObject->Update();
 }
 
 void ETG::GameManager::Draw()
@@ -46,7 +49,8 @@ void ETG::GameManager::Draw()
     //NOTE: Draw the main game scene with Custom view. These draws will be drawn zoomed
     Window->setView(MainView);
 
-    //Normal Game objects wil be called Draw
+    //NOTE: Normal Game objects wil be called Draw
+    TempObject->Draw();
 
 
     //NOTE: Switch to the default (un-zoomed) view for overlays (UI). These draws will be drawn in screen coords.
@@ -54,8 +58,6 @@ void ETG::GameManager::Draw()
     Window->setView(Window->getDefaultView());
 
     //UI elements will be called here 
-
-    DrawSinglePixelAtLoc(sf::Vector2f{0, 0}, {1000, 1000}, 0.f);
 
 
     //Display the frame after everything is set to be drawn
