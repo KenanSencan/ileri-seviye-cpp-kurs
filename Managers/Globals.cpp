@@ -31,6 +31,7 @@ namespace ETG::Globals
         ElapsedTimeClock = tickClock.restart();
         DeltaTime = ElapsedTimeClock.asSeconds();
         std::cout << DeltaTime << std::endl;
+        FrameTick = DeltaTime;
     }
 
     void DrawSinglePixelAtLoc(const sf::Vector2f& Loc, const sf::Vector2i scale, const float rotation)

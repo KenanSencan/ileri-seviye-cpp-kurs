@@ -33,6 +33,10 @@ namespace ETG::Globals
     void Update();
 
     void DrawSinglePixelAtLoc(const sf::Vector2f& Loc, sf::Vector2i scale = {1, 1}, float rotation = 0);
+
+    inline std::filesystem::path GetResourcesPath() {
+        return std::filesystem::current_path().parent_path().parent_path() / "Resources";
+    }
 }
 
 //Operator overloads

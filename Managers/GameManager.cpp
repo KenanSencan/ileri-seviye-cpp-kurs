@@ -14,9 +14,9 @@ ETG::GameManager::GameManager()
 }
 
 void ETG::GameManager::Initialize()
-{
+{ 
     const auto VideoMode = sf::VideoMode::getDesktopMode();
-    Window = std::make_shared<sf::RenderWindow>(sf::VideoMode(VideoMode.width / 1.2, VideoMode.height / 1.2), "asiri ileri seviye C++ projemiz");
+    Window = std::make_shared<sf::RenderWindow>(sf::VideoMode(64,64), "asiri ileri seviye C++ projemiz");
 
     if (!Window || !Window->isOpen())
         throw std::runtime_error("Failed to create window");

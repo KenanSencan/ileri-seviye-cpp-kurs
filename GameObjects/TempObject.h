@@ -1,7 +1,7 @@
 // GameObjects/TempObject.h
 #pragma once
 #include "../Core/GameObjectBase.h"
-#include <SFML/Window/Keyboard.hpp>
+#include "../GameObjects/Animation/Animation.h"
 
 namespace ETG
 {
@@ -17,5 +17,6 @@ namespace ETG
 
     private:
         float MoveSpeed = 200.f;
+        Animation IdleAnimation;
     };
 }

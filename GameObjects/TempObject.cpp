@@ -6,22 +6,15 @@ ETG::TempObject::TempObject()
 {
     ObjectName = "TempObject";
 
-    // Create a simple rectangle texture
-    sf::RenderTexture renderTexture;
-    renderTexture.create(100, 100);
+    IdleAnimation = Animation::CreateSpriteSheet(
+        "Player/Spin",           
+        "rogue_spin_001", 
+        "png",                       
+        0.08f                          
+    );
 
-    // Draw a red rectangle with white border
-    sf::RectangleShape rect(sf::Vector2f(100, 100));
-    rect.setFillColor(sf::Color::Red);
-    rect.setOutlineColor(sf::Color::White);
-    rect.setOutlineThickness(2);
-
-    renderTexture.clear(sf::Color::Transparent);
-    renderTexture.draw(rect);
-    renderTexture.display();
-
-    // Store the texture in the base class's Texture member
-    Texture = std::make_shared<sf::Texture>(renderTexture.getTexture());
+    // Get the first frame as texture for the base class
+    Texture = IdleAnimation.GetCurrentFrameAsTexture();
 
     TempObject::Initialize();
 }
@@ -37,6 +30,12 @@ void ETG::TempObject::Initialize()
 
 void ETG::TempObject::Update()
 {
+    // Update the animation
+    IdleAnimation.Update();
+    
+    // Update the texture to the current animation frame
+    Texture = IdleAnimation.GetCurrentFrameAsTexture();
+
     // Simple WASD movement using base class Position
     const float deltaMove = MoveSpeed * Globals::DeltaTime;
 

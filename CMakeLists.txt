@@ -17,7 +17,9 @@ add_executable(Kurs main.cpp Managers/GameManager.h Managers/GameManager.cpp Man
         Core/GameObjectBase.cpp
         Core/GameObjectBase.h
         GameObjects/TempObject.cpp
-        GameObjects/TempObject.h)
+        GameObjects/TempObject.h
+        GameObjects/Animation/Animation.cpp
+        GameObjects/Animation/Animation.h)
 
 target_link_libraries(Kurs PRIVATE
         sfml-audio
